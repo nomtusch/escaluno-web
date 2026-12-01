@@ -1,0 +1,143 @@
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-display: swap; src: url("fonts/plus-jakarta-sans-latin-400.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-display: swap; src: url("fonts/plus-jakarta-sans-latin-600.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-display: swap; src: url("fonts/plus-jakarta-sans-latin-700.woff2") format("woff2"); }
+
+:root {
+  --nachtblau: #1F3A5F;
+  --nachtblau-tief: #172C49;
+  --gruen: #1D9E75;
+  --gruen-text: #198663;
+  --mint: #5DCAA5;
+  --linie: #6B7D96;
+  --text: #1E2A3A;
+  --gedaempft: #5A6675;
+  --grund: #F5F7FA;
+  --weiss: #FFFFFF;
+  --rand: #E1E6ED;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--grund);
+  line-height: 1.6;
+}
+a { color: inherit; }
+a:focus-visible, .knopf:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+
+.breite { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Kopf und Bühne */
+.buehne {
+  position: relative;
+  background: radial-gradient(1200px 600px at 85% 20%, #26476F 0%, var(--nachtblau) 55%, var(--nachtblau-tief) 100%);
+  color: var(--weiss);
+  overflow: hidden;
+}
+.kopf { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo svg { width: 40px; height: 40px; flex: none; }
+.wortmarke { font-weight: 700; font-size: 28px; letter-spacing: -0.5px; line-height: 1; }
+.wortmarke .a { color: var(--weiss); }
+.wortmarke .b { color: var(--mint); }
+.kopf-link { font-size: 15px; font-weight: 600; color: #DDE3EA; text-decoration: none; }
+.kopf-link:hover { color: var(--weiss); }
+
+.held {
+  display: grid;
+  position: relative;
+  padding-top: 88px;
+  padding-bottom: 120px;
+}
+.marke-strich { width: 64px; height: 6px; background: var(--mint); border-radius: 3px; margin-bottom: 28px; }
+h1 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  font-weight: 700;
+}
+h1 .mint { color: var(--mint); }
+.lead {
+  margin: 24px 0 0;
+  max-width: 34em;
+  font-size: clamp(18px, 2vw, 21px);
+  color: #DDE3EA;
+}
+.knopfreihe { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.knopf {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 22px; border-radius: 999px;
+  font-weight: 600; font-size: 16px; text-decoration: none;
+  background: var(--mint); color: var(--nachtblau-tief);
+  transition: transform .15s ease, background .15s ease;
+}
+.knopf:hover { background: #74D6B4; transform: translateY(-1px); }
+.knopf svg { width: 18px; height: 18px; }
+.hinweis { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #DDE3EA;
+  padding: 8px 16px; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; }
+.hinweis::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+
+.motiv { position: absolute; right: max(24px, calc((100% - 1120px) / 2)); top: 50%; transform: translateY(-38%); width: 440px; height: auto; opacity: 0.5; pointer-events: none; }
+.held > div { position: relative; max-width: 640px; }
+
+/* Drei Punkte */
+.punkte { padding: 88px 0 96px; }
+.punkte h2, .kontakt h2 {
+  margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.5px; color: var(--nachtblau);
+}
+.punkte .unter { margin: 0 0 40px; color: var(--gedaempft); font-size: 18px; max-width: 40em; }
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.karte {
+  background: var(--weiss); border: 1px solid var(--rand); border-radius: 16px; padding: 28px;
+}
+.karte .icon {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: #E3F4EE; color: var(--gruen-text); margin-bottom: 18px;
+}
+.karte .icon svg { width: 22px; height: 22px; }
+.karte h3 { margin: 0 0 8px; font-size: 19px; color: var(--nachtblau); }
+.karte p { margin: 0; color: var(--gedaempft); font-size: 16px; }
+
+/* Kontakt */
+.kontakt { padding: 64px 0 96px; }
+.kontakt-box {
+  background: var(--weiss); border: 1px solid var(--rand); border-radius: 20px;
+  padding: 40px; display: flex; gap: 32px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.kontakt p { margin: 0; color: var(--gedaempft); font-size: 17px; max-width: 34em; }
+.kontakt .knopf { background: var(--nachtblau); color: var(--weiss); }
+.kontakt .knopf:hover { background: #2B4C75; }
+
+/* Fuß */
+.fuss { border-top: 1px solid var(--rand); padding: 28px 0 40px; font-size: 14px; color: var(--gedaempft); }
+.fuss .breite { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.fuss nav { display: flex; gap: 20px; }
+.fuss a { text-decoration: none; }
+.fuss a:hover { color: var(--nachtblau); text-decoration: underline; }
+
+/* Rechtstexte */
+.text-kopf { background: var(--nachtblau); color: var(--weiss); padding-bottom: 28px; }
+.rechtstext { padding: 56px 0 80px; }
+.rechtstext .breite { max-width: 760px; }
+.rechtstext h1 { font-size: clamp(32px, 4vw, 44px); color: var(--nachtblau); margin-bottom: 28px; letter-spacing: -1px; }
+.rechtstext h2 { font-size: 20px; color: var(--nachtblau); margin: 36px 0 8px; }
+.rechtstext p, .rechtstext li { color: var(--text); font-size: 16px; }
+.rechtstext address { font-style: normal; }
+.rechtstext .stand { color: var(--gedaempft); font-size: 14px; margin-top: 40px; }
+
+@media (max-width: 880px) {
+  .held { padding-top: 48px; padding-bottom: 72px; }
+  .motiv { display: none; }
+  .karten { grid-template-columns: 1fr; }
+  .kontakt-box { padding: 28px; }
+}
+@media (max-width: 480px) {
+  .breite { padding-left: 16px; padding-right: 16px; }
+  .wortmarke { font-size: 24px; }
+  .logo svg { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .knopf { transition: none; } }
