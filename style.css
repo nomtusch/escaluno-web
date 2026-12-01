@@ -45,6 +45,11 @@ a:focus-visible, .knopf:focus-visible { outline: 3px solid var(--mint); outline-
 .wortmarke .b { color: var(--mint); }
 .kopf-link { font-size: 15px; font-weight: 600; color: #DDE3EA; text-decoration: none; }
 .kopf-link:hover { color: var(--weiss); }
+.kopf-nav { display: flex; align-items: center; gap: 20px; }
+.sprache { display: inline-flex; padding: 3px; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; }
+.sprache a { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: #B9C4D2; text-decoration: none; }
+.sprache a:hover { color: var(--weiss); }
+.sprache a[aria-current] { background: rgba(255,255,255,0.16); color: var(--weiss); }
 
 .held {
   display: grid;
